@@ -36,6 +36,7 @@ export const skillsData: SkillCategory[] = [
       "Vision Transformers",
       "CLIP",
       "DINOv2",
+      "DINOv3",
       "DenseNet121",
       "EfficientNet",
       "YOLOv8",

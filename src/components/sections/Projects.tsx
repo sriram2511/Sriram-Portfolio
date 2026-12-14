@@ -9,7 +9,7 @@ export function Projects() {
       index="03"
       label="Projects"
       title="Selected systems & technical case studies."
-      description="Featuring Snap2It alongside applied RAG, risk-scoring, and deep-learning systems."
+      description="Featuring Visual Search & Retrieval System alongside applied RAG, risk-scoring, and deep-learning systems."
     >
       <ProjectAccordion projects={projectsData} />
     </SectionHeading>

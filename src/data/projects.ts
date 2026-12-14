@@ -2,180 +2,160 @@ import type { ProjectItem } from "@/types/portfolio";
 
 export const projectsData: ProjectItem[] = [
   {
-    slug: "snap2it",
+    slug: "visual-search-retrieval-system",
     index: "PROJECT 01",
-    title: "Snap2It — Video Identification System",
-    subtitle:
-      "Computer vision and vector-retrieval pipeline that identifies which video advertisement a television photograph belongs to.",
+    title: "Visual Search & Retrieval System",
+    subtitle: "Computer Vision-Based Video Identification",
     category: "Computer Vision · Vector Retrieval · AWS",
     status: "featured",
     shortDescription:
-      "A computer vision-based system designed to identify which video advertisement a television photograph belongs to.",
+      "An image-search and visual-similarity retrieval system designed to identify video content from television image captures using deep learning, image embeddings and vector search.",
     tags: [
-      "CLIP ViT-B/32",
       "YOLOv8",
       "RF-DETR",
-      "OpenSearch",
-      "S3 Vectors",
-      "SageMaker",
-      "Lambda",
-      "Python",
+      "CLIP ViT-B/32",
+      "DINOv2",
+      "DINOv3",
+      "Amazon OpenSearch Service",
+      "Amazon S3 Vectors",
+      "AWS SageMaker",
+      "AWS Lambda",
     ],
     hasCaseStudyPage: true,
     confidentialityNote:
-      "Architecture and engineering summary only. Proprietary company endpoints, internal datasets, and client details are intentionally omitted.",
+      "Professional engineering summary only. Internal project identifiers, proprietary architecture diagrams, company endpoints, internal datasets, and unpublished performance metrics are intentionally omitted.",
     summaryDetails: {
       problem:
-        "Photographs of television screens introduce perspective skew, tilt, indoor background clutter, and lighting variation that break pixel-level matching against reference broadcast videos.",
+        "Television image captures introduce perspective skew, screen tilt, indoor background clutter, glare, and capture artifacts that make pixel-level comparison unreliable for identifying underlying video content.",
       approach: [
-        "TV screen detection using RF-DETR and YOLOv8 followed by cropping, tilt correction, and image preprocessing.",
-        "Frame extraction from reference video advertisements and visual embedding generation using CLIP ViT-B/32, alongside representation comparisons with DINOv2 and DINOv3.",
-        "Vector indexing and similarity retrieval using Amazon OpenSearch and S3 Vectors, orchestrated across AWS Lambda and SageMaker.",
+        "TV screen detection using YOLOv8 and RF-DETR, followed by image cropping, tilt correction, and image preprocessing.",
+        "Visual representation learning and image embedding generation using CLIP ViT-B/32, alongside comparative evaluation with DINOv2 and DINOv3.",
+        "Vector similarity search and similarity retrieval using Amazon OpenSearch Service and Amazon S3 Vectors, supported by AWS SageMaker and AWS Lambda.",
       ],
       engineeringDecisions: [
-        "Isolate, crop, and tilt-correct the TV display prior to embedding so surrounding room context does not distort similarity matching.",
-        "Decouple offline reference frame indexing from query-time search orchestration for predictable scaling.",
-        "Evaluate OpenSearch and S3 Vectors index configurations across retrieval quality and query latency.",
+        "Isolate, crop, and tilt-correct the television screen region prior to embedding so surrounding room clutter does not distort visual similarity matching.",
+        "Decouple offline reference visual indexing from query-time image retrieval for modular scaling and consistent representation evaluation.",
+        "Benchmark CLIP ViT-B/32, DINOv2, and DINOv3 representations alongside Amazon OpenSearch Service and Amazon S3 Vectors index configurations for retrieval-quality evaluation.",
       ],
       results: [
-        "Delivered an end-to-end visual identification workflow connecting screen localization, preprocessing, embedding generation, and managed vector similarity retrieval on AWS.",
+        "Contributed end-to-end computer vision preprocessing, visual embedding evaluation, and managed vector similarity retrieval workflows on AWS.",
       ],
       technologies: [
-        "CLIP ViT-B/32",
         "YOLOv8",
         "RF-DETR",
-        "OpenSearch",
-        "S3 Vectors",
-        "SageMaker",
-        "Lambda",
+        "CLIP ViT-B/32",
+        "DINOv2",
+        "DINOv3",
+        "Amazon OpenSearch Service",
+        "Amazon S3 Vectors",
+        "AWS SageMaker",
+        "AWS Lambda",
         "Python",
       ],
     },
     caseStudy: {
       overview:
-        "Snap2It is a computer vision identification system built to resolve a visual matching problem: given a photograph of a television screen, determine which reference video advertisement it belongs to. The system pairs screen-localized preprocessing with semantic visual embeddings and managed vector similarity retrieval on AWS.",
-      problem:
-        "Real-world photographs of television screens rarely align cleanly with broadcast source frames. Camera angle, screen tilt, moire artifacts, ambient glare, and surrounding room furniture make exact pixel comparison or perceptual hashing unreliable. Effective identification requires isolating the display viewport first, normalizing its geometry, and retrieving semantically closest frames from an indexed reference library.",
-      architectureSummary:
-        "The system is structured into two decoupled paths: an offline indexing pipeline that extracts frames from reference video advertisements and populates managed vector indexes, and a query-time identification pipeline orchestrated via AWS Lambda and SageMaker that detects, crops, and tilt-corrects the TV screen before similarity search.",
-      ingestionPipeline: [
-        {
-          label: "01. Video Frame Extraction",
-          detail:
-            "Reference video advertisements are sampled into representative frames prepared for visual indexing.",
-          tech: "Python · AWS S3",
-        },
-        {
-          label: "02. Visual Embedding Generation",
-          detail:
-            "Reference frames are encoded using CLIP ViT-B/32, with DINOv2 and DINOv3 evaluated for visual-similarity representation quality.",
-          tech: "CLIP ViT-B/32 · AWS SageMaker",
-        },
-        {
-          label: "03. Vector Indexing",
-          detail:
-            "Embeddings and advertisement metadata are indexed in managed vector stores tuned for retrieval quality and query latency.",
-          tech: "OpenSearch · S3 Vectors",
-        },
-      ],
-      queryPipeline: [
-        {
-          label: "01. Search Orchestration",
-          detail:
-            "Incoming TV photographs enter serverless search orchestration that coordinates detection, embedding, and retrieval.",
-          tech: "AWS Lambda · Python",
-        },
-        {
-          label: "02. Screen Detection, Crop & Tilt Correction",
-          detail:
-            "RF-DETR and YOLOv8 localize the television display, crop surrounding clutter, and apply tilt correction and preprocessing.",
-          tech: "RF-DETR · YOLOv8",
-        },
-        {
-          label: "03. Embedding & Similarity Retrieval",
-          detail:
-            "The normalized screen crop is embedded and queried against indexed reference frames via nearest-neighbor vector search.",
-          tech: "CLIP ViT-B/32 · Vector Search",
-        },
-      ],
-      technicalApproach: [
-        {
-          heading: "TV Screen Localization, Cropping & Tilt Correction",
-          detail:
-            "RF-DETR and YOLOv8 detect the television screen boundary so background walls and furniture are removed, followed by tilt correction and image preprocessing before feature extraction.",
-        },
-        {
-          heading: "Visual Representation Evaluation",
-          detail:
-            "Evaluated CLIP ViT-B/32 embeddings alongside DINOv2 and DINOv3 visual representations to assess robustness across viewpoint shifts, lighting changes, and screen capture artifacts.",
-        },
-        {
-          heading: "Managed Vector Indexing & Search Orchestration",
-          detail:
-            "Integrated Amazon OpenSearch and Amazon S3 Vectors for similarity retrieval, evaluating index configurations for retrieval quality and query latency under AWS Lambda and SageMaker orchestration.",
-        },
-      ],
-      engineeringDecisions: [
-        {
-          decision: "Preprocess and tilt-correct detected TV screens before embedding",
-          rationale:
-            "Removing room background and correcting geometric tilt focuses the visual encoder strictly on broadcast frame content.",
-        },
-        {
-          decision: "Compare CLIP ViT-B/32 with DINOv2 and DINOv3 embeddings",
-          rationale:
-            "Benchmarking multimodal vs. self-supervised vision representations clarifies how each handles fine-grained frame matching under screen distortion.",
-        },
-        {
-          decision: "Decoupled indexing and query pipelines via SageMaker and Lambda",
-          rationale:
-            "Separating batch video frame indexing from serverless query orchestration keeps runtime matching modular and easier to scale.",
-        },
-        {
-          decision: "Evaluate OpenSearch and S3 Vectors index configurations",
-          rationale:
-            "Testing managed vector backends and index settings directly informs the tradeoff between retrieval quality and query latency.",
-        },
-      ],
-      challenges: [
-        {
-          challenge: "Off-angle camera capture, perspective tilt, and indoor clutter",
-          solution:
-            "Combined RF-DETR and YOLOv8 screen detection with automated cropping, tilt correction, and image preprocessing ahead of embedding.",
-        },
-        {
-          challenge: "Visual degradation between clean broadcast frames and photographed screens",
-          solution:
-            "Used dense vision embeddings (CLIP ViT-B/32, compared against DINOv2 and DINOv3) rather than brittle pixel or hash matching.",
-        },
-        {
-          challenge: "Balancing retrieval quality against query latency",
-          solution:
-            "Evaluated vector index configurations across Amazon OpenSearch and Amazon S3 Vectors under orchestrated AWS Lambda and SageMaker workflows.",
-        },
-      ],
-      results: {
+        "My engineering contributions focused on a computer vision-based video identification and visual-similarity retrieval system designed to match television image captures against reference video content. Working across computer vision preprocessing, visual representation learning, and cloud vector search, I helped connect screen localization, image embeddings, and managed similarity retrieval on AWS—separating offline reference representation indexing from query-time image retrieval without exposing proprietary workflows.",
+      problemDomain:
+        "Photographs or captures of television screens rarely match clean source video frames directly. Camera angle, screen tilt, indoor background clutter, ambient glare, moiré patterns, and lighting variation break exact pixel matching and brittle perceptual hashing. Reliable video identification requires isolating the display viewport first, normalizing its geometry, and retrieving semantically closest visual representations from a vector index.",
+      computerVisionApproach: {
         summary:
-          "Built a modular visual identification architecture covering TV screen detection, cropping and tilt correction, frame extraction, embedding generation, managed vector indexing, and AWS search orchestration.",
+          "A two-stage computer vision strategy separates display localization from dense visual representation matching so each stage can be evaluated and tuned independently.",
         points: [
-          "Integrated RF-DETR and YOLOv8 preprocessing ahead of CLIP ViT-B/32 visual matching.",
-          "Evaluated representation families (CLIP ViT-B/32, DINOv2, DINOv3) and vector index configurations across Amazon OpenSearch and S3 Vectors.",
+          "Stage 1 localizes the television screen within the captured frame using object detection models (YOLOv8 and RF-DETR) to isolate relevant display content.",
+          "Stage 2 encodes normalized screen crops into dense image embeddings and executes nearest-neighbor vector similarity search against indexed reference video representations.",
+        ],
+      },
+      imagePreprocessing: {
+        summary:
+          "Query images undergo targeted detection and geometric normalization before any feature extraction runs, ensuring embeddings focus strictly on the screen content.",
+        points: [
+          "TV screen detection with YOLOv8 and RF-DETR to locate the display boundary within varied indoor scenes.",
+          "Automated image cropping to strip away surrounding walls, furniture, and non-screen background noise.",
+          "Tilt correction and image preprocessing to normalize orientation and visual consistency prior to embedding generation.",
+        ],
+      },
+      embeddingGeneration: {
+        summary:
+          "Visual representation learning maps both reference video frames and preprocessed television screen captures into a shared vector space suitable for similarity retrieval.",
+        points: [
+          "Generated image embeddings using CLIP ViT-B/32 for semantic visual matching across capture variations.",
+          "Evaluated DINOv2 and DINOv3 visual representations in comparison with CLIP ViT-B/32 to study robustness against viewpoint shifts and screen capture artifacts.",
+          "Executed representation generation and evaluation workloads using AWS SageMaker.",
+        ],
+      },
+      similarityRetrieval: {
+        summary:
+          "A managed vector retrieval layer indexes reference image embeddings and serves low-latency nearest-neighbor queries for incoming television image captures.",
+        points: [
+          "Integrated Amazon OpenSearch Service and Amazon S3 Vectors for vector storage and similarity retrieval.",
+          "Coordinated query-time preprocessing, embedding inference, and similarity lookup workflows using AWS Lambda and AWS SageMaker.",
+          "Evaluated vector index configurations and retrieval parameters to balance retrieval quality with query responsiveness.",
         ],
       },
       technologies: [
         {
-          group: "Computer Vision & Representations",
-          items: ["CLIP ViT-B/32", "YOLOv8", "RF-DETR", "DINOv2", "DINOv3"],
+          group: "Computer Vision",
+          items: [
+            "YOLOv8",
+            "RF-DETR",
+            "CLIP ViT-B/32",
+            "DINOv2",
+            "DINOv3",
+            "Image Preprocessing",
+            "TV Screen Detection",
+            "Image Cropping & Tilt Correction",
+          ],
         },
         {
-          group: "Vector Search & Storage",
-          items: ["Amazon OpenSearch", "Amazon S3 Vectors", "Similarity Retrieval"],
+          group: "Machine Learning & Retrieval",
+          items: [
+            "Image Embeddings",
+            "Vector Similarity Search",
+            "Visual Representation Learning",
+            "Similarity Retrieval",
+            "Retrieval-Quality Evaluation",
+          ],
         },
         {
-          group: "Cloud & Orchestration",
-          items: ["AWS SageMaker", "AWS Lambda", "Python"],
+          group: "Cloud Infrastructure",
+          items: [
+            "AWS SageMaker",
+            "AWS Lambda",
+            "Amazon OpenSearch Service",
+            "Amazon S3 Vectors",
+            "Python",
+          ],
         },
       ],
+      engineeringChallenges: [
+        {
+          challenge: "Off-angle television captures, perspective tilt, and indoor clutter",
+          approach:
+            "Applied TV screen detection (YOLOv8 and RF-DETR) followed by automated image cropping, tilt correction, and preprocessing before embedding generation.",
+        },
+        {
+          challenge: "Visual domain gap between clean video frames and photographed screens",
+          approach:
+            "Used dense image embeddings (CLIP ViT-B/32) and evaluated self-supervised alternatives (DINOv2 and DINOv3) rather than relying on fragile pixel or hash comparisons.",
+        },
+        {
+          challenge: "Balancing retrieval quality and query latency across vector stores",
+          approach:
+            "Conducted structured retrieval-quality evaluation across index configurations in Amazon OpenSearch Service and Amazon S3 Vectors under AWS SageMaker and AWS Lambda workflows.",
+        },
+      ],
+      evaluationAndResults: {
+        summary:
+          "Engineering contributions established a modular workflow spanning TV screen localization, geometric preprocessing, visual representation benchmarking, and managed vector similarity retrieval on AWS.",
+        points: [
+          "Built and refined TV screen detection, image cropping, tilt correction, and preprocessing workflows using YOLOv8 and RF-DETR ahead of embedding inference.",
+          "Conducted retrieval-quality evaluation comparing CLIP ViT-B/32, DINOv2, and DINOv3 visual representations for similarity matching.",
+          "Evaluated Amazon OpenSearch Service and Amazon S3 Vectors index configurations within AWS SageMaker and AWS Lambda retrieval workflows.",
+        ],
+        scopeNote:
+          "Internal datasets, proprietary architecture details, internal endpoints, and unpublished performance metrics are omitted to protect employer confidentiality.",
+      },
     },
   },
   {

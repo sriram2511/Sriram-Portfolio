@@ -50,10 +50,9 @@ export interface ExperienceGroup {
   roles: ExperienceItem[];
 }
 
-export interface ProjectPipelineStage {
-  label: string;
-  detail: string;
-  tech: string;
+export interface CaseStudyDetailBlock {
+  summary: string;
+  points: string[];
 }
 
 export interface ProjectSummaryDetails {
@@ -66,30 +65,24 @@ export interface ProjectSummaryDetails {
 
 export interface ProjectCaseStudy {
   overview: string;
-  problem: string;
-  architectureSummary: string;
-  ingestionPipeline: ProjectPipelineStage[];
-  queryPipeline: ProjectPipelineStage[];
-  technicalApproach: {
-    heading: string;
-    detail: string;
-  }[];
-  engineeringDecisions: {
-    decision: string;
-    rationale: string;
-  }[];
-  challenges: {
-    challenge: string;
-    solution: string;
-  }[];
-  results: {
-    summary: string;
-    points: string[];
-  };
+  problemDomain: string;
+  computerVisionApproach: CaseStudyDetailBlock;
+  imagePreprocessing: CaseStudyDetailBlock;
+  embeddingGeneration: CaseStudyDetailBlock;
+  similarityRetrieval: CaseStudyDetailBlock;
   technologies: {
     group: string;
     items: string[];
   }[];
+  engineeringChallenges: {
+    challenge: string;
+    approach: string;
+  }[];
+  evaluationAndResults: {
+    summary: string;
+    points: string[];
+    scopeNote?: string;
+  };
 }
 
 export interface ProjectItem {

@@ -4,21 +4,22 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { Metadata } from "@/components/ui/Metadata";
-import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
+import type { CaseStudyDetailBlock } from "@/types/portfolio";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
 const CASE_STUDY_SECTIONS = [
-  { id: "overview", label: "01 Overview" },
-  { id: "problem", label: "02 Problem" },
-  { id: "architecture", label: "03 Architecture" },
-  { id: "technical-approach", label: "04 Technical Approach" },
-  { id: "engineering-decisions", label: "05 Engineering Decisions" },
-  { id: "challenges", label: "06 Challenges & Solutions" },
-  { id: "results", label: "07 Results" },
-  { id: "technologies", label: "08 Technologies" },
+  { id: "overview", label: "01 Project Overview" },
+  { id: "problem-domain", label: "02 Problem Domain" },
+  { id: "computer-vision-approach", label: "03 Computer Vision Approach" },
+  { id: "image-preprocessing", label: "04 Image Preprocessing" },
+  { id: "embedding-generation", label: "05 Embedding Generation" },
+  { id: "similarity-retrieval", label: "06 Similarity Retrieval" },
+  { id: "technologies", label: "07 Technologies Used" },
+  { id: "challenges", label: "08 Engineering Challenges" },
+  { id: "evaluation", label: "09 Evaluation & Results" },
 ] as const;
 
 export function generateStaticParams() {
@@ -49,7 +50,61 @@ export async function generateMetadata({
       title: `${project.title} | Sriram K`,
       description: project.shortDescription,
     },
+    twitter: {
+      card: "summary",
+      title: `${project.title} | Sriram K`,
+      description: project.shortDescription,
+    },
   };
+}
+
+function CaseStudyBulletsSection({
+  id,
+  stepLabel,
+  heading,
+  block,
+}: {
+  id: string;
+  stepLabel: string;
+  heading: string;
+  block: CaseStudyDetailBlock;
+}) {
+  const headingId = `${id}-heading`;
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="border-t border-[var(--color-border)] pt-10"
+    >
+      <Metadata accent className="block font-medium">
+        {stepLabel}
+      </Metadata>
+      <h2
+        id={headingId}
+        className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
+      >
+        {heading}
+      </h2>
+      <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
+        {block.summary}
+      </p>
+      <ul className="mt-4 space-y-2.5">
+        {block.points.map((point) => (
+          <li
+            key={point}
+            className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--color-text-secondary)]"
+          >
+            <span
+              className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--color-brand-accent)]"
+              aria-hidden="true"
+            />
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export default async function ProjectCaseStudyPage({ params }: ProjectPageProps) {
@@ -125,13 +180,13 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
         <div className="min-w-0 max-w-[68ch] space-y-12">
           <section id="overview" aria-labelledby="overview-heading">
             <Metadata accent className="block font-medium">
-              01 · Overview
+              01 · Project Overview
             </Metadata>
             <h2
               id="overview-heading"
               className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
             >
-              System Overview
+              Project Overview
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
               {cs.overview}
@@ -139,101 +194,78 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           </section>
 
           <section
-            id="problem"
-            aria-labelledby="problem-heading"
+            id="problem-domain"
+            aria-labelledby="problem-domain-heading"
             className="border-t border-[var(--color-border)] pt-10"
           >
             <Metadata accent className="block font-medium">
-              02 · Problem
+              02 · Problem Domain
             </Metadata>
             <h2
-              id="problem-heading"
+              id="problem-domain-heading"
               className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
             >
-              Problem Statement
+              Problem Domain
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
-              {cs.problem}
+              {cs.problemDomain}
             </p>
           </section>
 
-          <section
-            id="architecture"
-            aria-labelledby="architecture-heading"
-            className="border-t border-[var(--color-border)] pt-10"
-          >
-            <Metadata accent className="block font-medium">
-              03 · Architecture
-            </Metadata>
-            <h2
-              id="architecture-heading"
-              className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
-            >
-              System Architecture
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
-              {cs.architectureSummary}
-            </p>
-            <ArchitectureDiagram
-              ingestionPipeline={cs.ingestionPipeline}
-              queryPipeline={cs.queryPipeline}
-            />
-          </section>
+          <CaseStudyBulletsSection
+            id="computer-vision-approach"
+            stepLabel="03 · Computer Vision Approach"
+            heading="Computer Vision Approach"
+            block={cs.computerVisionApproach}
+          />
+
+          <CaseStudyBulletsSection
+            id="image-preprocessing"
+            stepLabel="04 · Image Preprocessing"
+            heading="Image Preprocessing"
+            block={cs.imagePreprocessing}
+          />
+
+          <CaseStudyBulletsSection
+            id="embedding-generation"
+            stepLabel="05 · Embedding Generation"
+            heading="Embedding Generation"
+            block={cs.embeddingGeneration}
+          />
+
+          <CaseStudyBulletsSection
+            id="similarity-retrieval"
+            stepLabel="06 · Similarity Retrieval"
+            heading="Similarity Retrieval"
+            block={cs.similarityRetrieval}
+          />
 
           <section
-            id="technical-approach"
-            aria-labelledby="technical-approach-heading"
+            id="technologies"
+            aria-labelledby="technologies-heading"
             className="border-t border-[var(--color-border)] pt-10"
           >
             <Metadata accent className="block font-medium">
-              04 · Technical Approach
+              07 · Technologies Used
             </Metadata>
             <h2
-              id="technical-approach-heading"
+              id="technologies-heading"
               className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
             >
-              Technical Approach
+              Technologies Used
             </h2>
-            <div className="mt-5 space-y-6">
-              {cs.technicalApproach.map((item) => (
-                <div key={item.heading}>
-                  <h3 className="text-base font-semibold text-[var(--color-text-primary)]">
-                    {item.heading}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {item.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section
-            id="engineering-decisions"
-            aria-labelledby="decisions-heading"
-            className="border-t border-[var(--color-border)] pt-10"
-          >
-            <Metadata accent className="block font-medium">
-              05 · Engineering Decisions
-            </Metadata>
-            <h2
-              id="decisions-heading"
-              className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
-            >
-              Key Engineering Decisions
-            </h2>
-            <div className="mt-5 space-y-4">
-              {cs.engineeringDecisions.map((item) => (
+            <div className="mt-5 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {cs.technologies.map((group) => (
                 <div
-                  key={item.decision}
-                  className="border-l-2 border-[var(--color-brand-accent)] bg-[var(--color-surface-interactive)] p-4 sm:p-5"
+                  key={group.group}
+                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[220px_1fr]"
                 >
-                  <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                    {item.decision}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {item.rationale}
-                  </p>
+                  <span className="text-sm font-medium text-[var(--color-text-primary)]">
+                    {group.group}
+                  </span>
+                  <span className="font-mono text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                    {group.items.join(" · ")}
+                  </span>
                 </div>
               ))}
             </div>
@@ -245,22 +277,25 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
             className="border-t border-[var(--color-border)] pt-10"
           >
             <Metadata accent className="block font-medium">
-              06 · Challenges and Solutions
+              08 · Engineering Challenges
             </Metadata>
             <h2
               id="challenges-heading"
               className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
             >
-              Challenges & Solutions
+              Engineering Challenges
             </h2>
-            <div className="mt-5 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {cs.challenges.map((item) => (
-                <div key={item.challenge} className="py-4">
+            <div className="mt-5 space-y-4">
+              {cs.engineeringChallenges.map((item) => (
+                <div
+                  key={item.challenge}
+                  className="border-l-2 border-[var(--color-brand-accent)] bg-[var(--color-surface-interactive)] p-4 sm:p-5"
+                >
                   <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
                     {item.challenge}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {item.solution}
+                    {item.approach}
                   </p>
                 </div>
               ))}
@@ -268,24 +303,24 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
           </section>
 
           <section
-            id="results"
-            aria-labelledby="results-heading"
+            id="evaluation"
+            aria-labelledby="evaluation-heading"
             className="border-t border-[var(--color-border)] pt-10"
           >
             <Metadata accent className="block font-medium">
-              07 · Results
+              09 · Evaluation and Results
             </Metadata>
             <h2
-              id="results-heading"
+              id="evaluation-heading"
               className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
             >
-              Engineering Outcomes
+              Evaluation and Results
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--color-text-primary)]">
-              {cs.results.summary}
+              {cs.evaluationAndResults.summary}
             </p>
             <ul className="mt-4 space-y-2.5">
-              {cs.results.points.map((point) => (
+              {cs.evaluationAndResults.points.map((point) => (
                 <li
                   key={point}
                   className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--color-text-primary)]"
@@ -298,37 +333,11 @@ export default async function ProjectCaseStudyPage({ params }: ProjectPageProps)
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section
-            id="technologies"
-            aria-labelledby="technologies-heading"
-            className="border-t border-[var(--color-border)] pt-10"
-          >
-            <Metadata accent className="block font-medium">
-              08 · Technologies
-            </Metadata>
-            <h2
-              id="technologies-heading"
-              className="mt-2 text-2xl font-semibold text-[var(--color-text-primary)]"
-            >
-              Technologies Used
-            </h2>
-            <div className="mt-5 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {cs.technologies.map((group) => (
-                <div
-                  key={group.group}
-                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-[200px_1fr]"
-                >
-                  <span className="text-sm font-medium text-[var(--color-text-primary)]">
-                    {group.group}
-                  </span>
-                  <span className="font-mono text-xs leading-relaxed text-[var(--color-text-secondary)]">
-                    {group.items.join(" · ")}
-                  </span>
-                </div>
-              ))}
-            </div>
+            {cs.evaluationAndResults.scopeNote ? (
+              <p className="mt-5 border-t border-[var(--color-border)] pt-3 font-mono text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                {cs.evaluationAndResults.scopeNote}
+              </p>
+            ) : null}
           </section>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-8">
